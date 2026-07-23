@@ -1,0 +1,123 @@
+# Binaries
+/xalgorix
+xalgorix-linux-amd64
+antigravity-kit
+build/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Scan output / data
+*.txt
+*.json
+!go.sum
+!package.json
+!webui/tsconfig.json
+!webui/tsconfig.app.json
+!webui/tsconfig.node.json
+!internal/web/static/.eslintrc.json
+xalgorix-data/
+*_assessment/
+
+# AI agent config (local only)
+.agent/
+CLAUDE.md
+ralph
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Go
+vendor/
+*.test
+*.out
+__debug_bin*
+
+# Temp
+tmp/
+*.log
+nohup.out
+gospider/
+
+# Webui
+webui/node_modules/
+webui/dist/
+webui/.vite/
+webui/.turbo/
+
+# Local-only ephemeral files used by release/commit tooling
+.commit_msg.tmp
+.pr_body.tmp
+.release_notes.tmp
+
+# Local-only spec/design docs (Kiro). Internal authoring scratch space —
+# not part of the published source.
+.kiro/
+
+# ── Claude Code nested worktrees ────────────────────────────────────────
+# .claude/ contains independent worktree directories that each hold a full
+# project copy with their own .git. NEVER commit these — pushing them would
+# leak the entire codebase (and any locally cached secrets) as a duplicate.
+.claude/
+
+# ── Local scratch / cache directories ───────────────────────────────────
+# Operator-local AI agent scratch space, test artefacts, and ad-hoc temp.
+.agent/
+.temp/
+
+# ── Customer deliverable documents (DOCX) ──────────────────────────────
+# Per operator decision, customer-facing Word docs (whitepapers, deployment
+# guides, implementation statements) are kept out of the repo to avoid
+# shipping customer-specific wording in commits.
+*.docx
+
+# ── Built binary variants produced by this project ─────────────────────
+# The Makefile produces several Linux targets; the upstream-shipping one
+# is `/xalgorix` (already ignored above). The locally-built variants live
+# next to the source tree and are ~30MB each — never commit them.
+xalgorix_linux
+xalgorix_linux_stripped
+xalgorix_opt_linux
+xalgorix-opt-p0
+xalgorix-linux-amd64
+xalgorix-linux-arm64
+antigravity-kit
+
+# ── Tool / shell dump files occasionally left behind by xalgorix scans ─
+# xalgorix tools (e.g. gospider) may emit stray files next to the project
+# if a scan is launched from the project root. Keep them out of git.
+gospider/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Root-level node_modules (separate from webui/node_modules) ─────────
+# The project root has its own node_modules/ used by the local npm tool
+# chain (docx, xml-js, etc.). It must NOT be tracked.
+node_modules/
+
+# ── Entire scripts/ directory (operator decision: keep deployment /
+#   document-generation / report-generation scripts out of the repo) ──
+# The xalgorix platform itself is the Go binary (cmd/ + internal/ +
+# webui/ + go.mod). Everything under scripts/ is auxiliary tooling used
+# by the operator to deploy / build docs / generate reports. None of
+# these affect compilation, runtime, or the web UI. They are also a
+# frequent source of leaked secrets (e.g. hardcoded SSH credentials in
+# scripts/kali/) so we keep them local by default.
+scripts/
+
+# ── Skills data whitelist (operator decision: track these JSONs) ──────
+# The upstream blanket `*.json` rule above would drop the entire
+# internal/tools/skills/data/ tree. The skills library is part of the
+# project and should be tracked. This un-ignores the directory.
+!internal/tools/skills/data/
+!internal/tools/skills/data/**
